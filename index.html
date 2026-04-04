@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blank Learner</title>
+<style>
+/* ── VARS ── */
+:root {
+  --bg: #f0ede6;
+  --surf: #ffffff;
+  --text: #1a1a1a;
+  --muted: #909090;
+  --border: #d4d0c8;
+  --blue: #2563eb;
+  --blue2: #1d4ed8;
+  --green: #16a34a;
+  --amber: #d97706;
+  --wo: #ffffff;
+  --wo-sh: rgba(160,155,140,0.55);
+  --inp-txt: #333333;
+  --hint-c: #aaaaaa;
+}
+[data-theme=dark] {
+  --bg: #111110;
+  --surf: #1e1e1c;
+  --text: #e8e5de;
+  --muted: #888884;
+  --border: #38383a;
+  --blue: #5090f0;
+  --blue2: #3b7de0;
+  --green: #40c060;
+  --amber: #f0a020;
+  --wo: #f0ead8;
+  --wo-sh: rgba(240,234,216,0.18);
+  --inp-txt: #2a2a2a;
+  --hint-c: #909090;
+}
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background .3s, color .3s;
+}
+
+/* ── SCREEN SYSTEM ── */
+.scr { display: none; min-height: 100vh; flex-direction: column; }
+.scr.on { display: flex; }
+
+/* ── INPUT SCREEN ── */
+#si { align-items: center; justify-content: center; padding: 2rem 1rem; }
+.card {
+  background: var(--surf);
+  border-radius: 18px;
+  padding: 2.4rem 2.1rem;
+  width: 100%; max-width: 660px;
+  box-shadow: 0 2px 28px rgba(0,0,0,.08);
+}
+.card h1 {
+  font-size: 1.8rem; font-weight: 700;
+  letter-spacing: -.04em; margin-bottom: .25rem;
+}
+.sub {
+  font-size: .875rem; color: var(--muted);
+  margin-bottom: 1.6rem;
+  font-family: system-ui, sans-serif;
+}
+textarea {
+  width: 100%; height: 210px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: .9rem 1rem;
+  font: inherit; font-size: .95rem;
+  background: var(--bg); color: var(--text);
+  resize: vertical; outline: none; line-height: 1.65;
+  transition: border-color .15s;
+}
+textarea:focus { border-color: var(--blue); }
+textarea::placeholder { color: var(--muted); }
+.ctrls {
+  margin-top: 1.4rem;
+  display: flex; flex-direction: column; gap: .9rem;
+  font-family: system-ui, sans-serif;
+}
+.row { display: flex; align-items: center; gap: 1rem; }
+.rlbl { flex: 1; font-size: .875rem; color: var(--muted); }
+.rg { display: flex; align-items: center; gap: .65rem; flex: 2; }
+input[type=range] { flex: 1; accent-color: var(--blue); cursor: pointer; }
+.rv { font-size: .875rem; font-weight: 700; min-width: 3.5ch; }
+/* toggle */
+.tog { position: relative; width: 44px; height: 24px; cursor: pointer; flex-shrink: 0; }
+.tog input { opacity: 0; width: 0; height: 0; position: absolute; }
+.tog-tr {
+  position: absolute; inset: 0;
+  background: var(--border); border-radius: 12px;
+  transition: background .2s;
+}
+.tog-tr::after {
+  content: ''; position: absolute;
+  width: 18px; height: 18px; left: 3px; top: 3px;
+  background: #fff; border-radius: 50%;
+  transition: transform .2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+}
+.tog input:checked ~ .tog-tr { background: var(--blue); }
+.tog input:checked ~ .tog-tr::after { transform: translateX(20px); }
+.sbtn {
+  margin-top: 1.4rem; width: 100%;
+  padding: .875rem;
+  background: var(--blue); color: #fff;
+  border: none; border-radius: 10px;
+  font-size: 1rem; font-weight: 700;
+  font-family: system-ui, sans-serif;
+  cursor: pointer; letter-spacing: .01em;
+  transition: background .15s, transform .1s;
+}
+.sbtn:hover { background: var(--blue2); }
+.sbtn:active { transform: scale(.98); }
+
+/* ── QUIZ SCREEN ── */
+#sq { flex: 1; }
+.qbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surf);
+  border-bottom: 1px solid var(--border);
+  padding: .65rem 1.35rem;
+  display: flex; align-items: center; gap: .75rem;
+  font-family: system-ui, sans-serif;
+}
+.pt { flex: 1; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.pf {
+  height: 100%; background: var(--green);
+  border-radius: 3px; width: 0%;
+  transition: width .45s ease;
+}
+.pn { font-size: .75rem; color: var(--muted); white-space: nowrap; }
+.bbtn {
+  padding: .32rem .7rem;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  background: transparent; color: var(--text);
+  font-size: .75rem; cursor: pointer;
+  font-family: system-ui, sans-serif;
+  transition: all .15s; white-space: nowrap;
+}
+.bbtn:hover { background: var(--border); }
+.bbtn.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+.qbody {
+  padding: 2.5rem 2rem 5rem;
+  max-width: 800px; margin: 0 auto;
+  line-height: 2.6; font-size: 1.1rem;
+}
+
+/* ── BLANK COMPONENT ── */
+.bw {
+  display: inline-block;
+  position: relative;
+  vertical-align: baseline;
+  margin: 0 1px;
+}
+/* white-out blob */
+.wo {
+  position: absolute;
+  top: -5px; bottom: -7px;
+  left: -7px; right: -7px;
+  background: var(--wo);
+  border-radius: var(--br);
+  transform: rotate(var(--rot)) scaleX(var(--sx)) scaleY(var(--sy));
+  box-shadow: 0 1px 6px var(--wo-sh), inset 0 0 10px rgba(255,255,255,.25);
+  filter: blur(.65px);
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity .6s cubic-bezier(.4,0,.2,1),
+              filter .6s ease,
+              transform .6s ease;
+}
+/* input sits above white-out so user sees their typing */
+.bi {
+  position: relative; z-index: 3;
+  display: inline-block;
+  border: none; background: transparent;
+  font: inherit; color: var(--inp-txt);
+  outline: none; padding: 0 2px;
+  vertical-align: baseline;
+  min-width: 3ch;
+  caret-color: var(--blue);
+}
+/* hint letter — top-left corner, above everything */
+.hl {
+  position: absolute;
+  z-index: 5;
+  top: 0; left: 1px;
+  font-size: .62em;
+  font-family: system-ui, sans-serif;
+  font-style: italic;
+  color: var(--hint-c);
+  pointer-events: none;
+  display: none;
+  user-select: none;
+  line-height: 1;
+}
+.show-hints .hl { display: block; }
+
+/* previously-wrong: amber underline */
+.bw.pw .bi { border-bottom: 1.5px solid var(--amber); }
+
+/* correct: dissolve white-out, reveal in green */
+.bw.ok .wo {
+  opacity: 0;
+  filter: blur(6px);
+  transform: rotate(var(--rot)) scaleX(1.1) scaleY(1.15);
+}
+.bw.ok .bi { color: var(--green) !important; font-weight: 600; }
+.bw.ok .hl { display: none !important; }
+
+/* wrong: shake */
+@keyframes shk {
+  0%,100% { transform: translateX(0); }
+  20%     { transform: translateX(-5px); }
+  40%     { transform: translateX(5px); }
+  60%     { transform: translateX(-4px); }
+  80%     { transform: translateX(3px); }
+}
+.bw.shk { animation: shk .38s ease; }
+
+/* ── DONE SCREEN ── */
+#sd { align-items: center; justify-content: center; padding: 2rem 1rem; }
+.dcard {
+  background: var(--surf);
+  border-radius: 18px;
+  padding: 3.25rem 2.5rem;
+  text-align: center;
+  max-width: 420px; width: 100%;
+  box-shadow: 0 2px 28px rgba(0,0,0,.08);
+  font-family: system-ui, sans-serif;
+}
+.emoji {
+  font-size: 3.75rem; margin-bottom: .85rem;
+  display: block;
+  animation: pop .55s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes pop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.dtitle { font-size: 1.85rem; font-weight: 700; margin-bottom: .4rem; font-family: Georgia, serif; }
+.dsub { color: var(--muted); font-size: .875rem; margin-bottom: 2rem; }
+.dbtns { display: flex; gap: .75rem; justify-content: center; }
+.bp {
+  padding: .7rem 1.5rem;
+  background: var(--blue); color: #fff;
+  border: none; border-radius: 9px;
+  font-size: .9rem; font-weight: 700;
+  cursor: pointer; transition: background .15s;
+}
+.bp:hover { background: var(--blue2); }
+.bs {
+  padding: .7rem 1.5rem;
+  background: transparent; color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  font-size: .9rem; font-weight: 700;
+  cursor: pointer; transition: background .15s;
+}
+.bs:hover { background: var(--border); }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 1.75rem; left: 50%;
+  transform: translateX(-50%) translateY(90px);
+  background: #1a1a1a; color: #fff;
+  padding: .625rem 1.5rem;
+  border-radius: 50px;
+  font-size: .875rem;
+  font-family: system-ui, sans-serif;
+  z-index: 300;
+  pointer-events: none; white-space: nowrap;
+  transition: transform .45s cubic-bezier(.34,1.56,.64,1);
+}
+[data-theme=dark] .toast { background: #e8e4db; color: #1a1a1a; }
+.toast.up { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ── INPUT SCREEN ── -->
+<div id="si" class="scr on">
+  <div class="card">
+    <h1>Blank Learner</h1>
+    <p class="sub">Paste any English text and fill in the blanks from memory</p>
+    <textarea id="ti" placeholder="Paste your text here…"></textarea>
+    <div class="ctrls">
+      <div class="row">
+        <span class="rlbl">Blank ratio</span>
+        <div class="rg">
+          <input type="range" id="rr" min="10" max="50" value="20">
+          <span class="rv" id="rv">20%</span>
+        </div>
+      </div>
+      <div class="row">
+        <span class="rlbl">Exclude common words</span>
+        <label class="tog" title="Exclude articles, prepositions, conjunctions, etc.">
+          <input type="checkbox" id="sw" checked>
+          <span class="tog-tr"></span>
+        </label>
+      </div>
+    </div>
+    <button class="sbtn" id="go">Start Quiz →</button>
+  </div>
+</div>
+
+<!-- ── QUIZ SCREEN ── -->
+<div id="sq" class="scr">
+  <div class="qbar">
+    <div class="pt"><div class="pf" id="pf"></div></div>
+    <span class="pn" id="pn">0 / 0</span>
+    <button class="bbtn" id="hb">Hint</button>
+    <button class="bbtn" id="tb">🌙</button>
+  </div>
+  <div class="qbody" id="qb"></div>
+</div>
+
+<!-- ── DONE SCREEN ── -->
+<div id="sd" class="scr">
+  <div class="dcard">
+    <span class="emoji" id="em">🎉</span>
+    <div class="dtitle">All correct!</div>
+    <div class="dsub" id="ds"></div>
+    <div class="dbtns">
+      <button class="bp" id="rb">Try Again</button>
+      <button class="bs" id="nb">New Text</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── STOP WORDS ── */
+const SW = new Set((
+  'a,an,the,' +
+  'in,on,at,of,to,for,with,by,from,up,about,into,through,during,' +
+  'before,after,above,below,between,out,off,over,under,again,then,' +
+  'and,but,or,nor,so,yet,both,either,neither,' +
+  'is,are,was,were,be,been,being,have,has,had,do,does,did,' +
+  'will,would,could,should,may,might,shall,must,can,' +
+  'i,me,my,myself,we,our,ours,you,your,yours,' +
+  'he,him,his,himself,she,her,hers,herself,' +
+  'it,its,itself,they,them,their,theirs,themselves,' +
+  'what,which,who,whom,this,that,these,those,' +
+  'am,not,no,as,if,when,where,how,' +
+  'all,each,every,some,such,than,too,very,just,also,more,most,other,few,any'
+).split(','));
+
+/* ── APP STATE ── */
+const S = {
+  text: '', toks: [], blanks: [],
+  wrong: new Set(),   // accumulated across all rounds this session
+  dark: false, hints: false,
+  ratio: 0.2, excl: true, round: 0
+};
+
+/* ── TOKENISE ── */
+function lex(text) {
+  const out = [];
+  const re = /([a-zA-Z']+)|([^a-zA-Z']+)/g;
+  let m;
+  while ((m = re.exec(text))) {
+    out.push(m[1] ? { k: 'w', v: m[1] } : { k: 'o', v: m[2] });
+  }
+  return out;
+}
+
+/* ── PICK BLANK INDICES ── */
+function pickIdxs(toks, ratio, excl) {
+  const elig = toks
+    .map((t, i) => [t, i])
+    .filter(([t]) => t.k === 'w' && t.v.length > 2 &&
+                     !(excl && SW.has(t.v.toLowerCase())))
+    .map(([, i]) => i);
+  const n = Math.max(1, Math.round(elig.length * ratio));
+  return new Set([...elig].sort(() => Math.random() - .5).slice(0, n));
+}
+
+/* ── ORGANIC WHITE-OUT CSS ── */
+function woStyle() {
+  const rot = (Math.random() * 5 - 2.5).toFixed(2);
+  const sx  = (1 + Math.random() * 0.09).toFixed(3);
+  const sy  = (1 + Math.random() * 0.22).toFixed(3);
+  const r   = () => (15 + Math.random() * 50 | 0) + '%';
+  const br  = `${r()} ${r()} ${r()} ${r()} / ${r()} ${r()} ${r()} ${r()}`;
+  return `--rot:${rot}deg;--sx:${sx};--sy:${sy};--br:${br}`;
+}
+
+/* ── BUILD QUIZ DOM ── */
+function build(toks, idxSet, prevWrong) {
+  const body = document.getElementById('qb');
+  body.innerHTML = '';
+  const bs = [];
+
+  toks.forEach((tk, i) => {
+    if (tk.k === 'o') {
+      // preserve line breaks
+      tk.v.split('\n').forEach((seg, si) => {
+        if (si > 0) body.appendChild(document.createElement('br'));
+        if (seg) body.appendChild(document.createTextNode(seg));
+      });
+    } else if (idxSet.has(i)) {
+      const word = tk.v;
+      const pw = prevWrong.has(word.toLowerCase());
+
+      const bw = document.createElement('span');
+      bw.className = 'bw' + (pw ? ' pw' : '');
+      bw.dataset.i = bs.length;
+
+      // white-out blob (behind input)
+      const wo = document.createElement('span');
+      wo.className = 'wo';
+      wo.setAttribute('style', woStyle());
+
+      // input field (above white-out)
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'bi';
+      inp.style.width = Math.max(word.length, 4) + 'ch';
+      inp.setAttribute('autocomplete', 'off');
+      inp.setAttribute('autocorrect', 'off');
+      inp.setAttribute('autocapitalize', 'off');
+      inp.setAttribute('spellcheck', 'false');
+
+      // hint letter (above everything, first char)
+      const hl = document.createElement('span');
+      hl.className = 'hl';
+      hl.textContent = word[0].toUpperCase();
+
+      bw.appendChild(wo);
+      bw.appendChild(inp);
+      bw.appendChild(hl);
+      body.appendChild(bw);
+
+      const b = { word, inp, bw, ok: false, tried: false, idx: bs.length };
+      bs.push(b);
+
+      inp.addEventListener('keydown', e => onKey(e, b));
+      inp.addEventListener('blur', () => {
+        if (!b.ok && b.inp.value.trim()) {
+          b.tried = true;
+          chk(b);
+          roundCheck();
+        }
+      });
+    } else {
+      body.appendChild(document.createTextNode(tk.v));
+    }
+  });
+
+  return bs;
+}
+
+/* ── KEY HANDLER ── */
+function onKey(e, b) {
+  const v = b.inp.value.trim();
+  if (e.key === 'Enter' || e.key === 'Tab' || (e.key === ' ' && v)) {
+    e.preventDefault();
+    if (!b.ok && v) { b.tried = true; chk(b); }
+    focusNext(b);
+    roundCheck();
+  }
+}
+
+/* ── CHECK ANSWER ── */
+function chk(b) {
+  if (b.ok) return;
+  if (b.inp.value.trim().toLowerCase() === b.word.toLowerCase()) {
+    // Correct!
+    b.ok = true;
+    b.inp.value = b.word;
+    b.inp.disabled = true;
+    b.bw.classList.add('ok');
+    updProg();
+  } else {
+    // Wrong
+    S.wrong.add(b.word.toLowerCase());
+    b.bw.classList.remove('shk');
+    void b.bw.offsetWidth;          // reflow to restart animation
+    b.bw.classList.add('shk');
+    b.inp.value = '';
+    setTimeout(() => b.bw.classList.remove('shk'), 420);
+  }
+}
+
+/* ── FOCUS NEXT UNANSWERED ── */
+function focusNext(b) {
+  const n = S.blanks.length;
+  for (let d = 1; d < n; d++) {
+    const nb = S.blanks[(b.idx + d) % n];
+    if (!nb.ok) { nb.inp.focus(); return; }
+  }
+}
+
+/* ── PROGRESS BAR ── */
+function updProg() {
+  const t = S.blanks.length;
+  const d = S.blanks.filter(b => b.ok).length;
+  document.getElementById('pf').style.width = (t ? d / t * 100 : 0) + '%';
+  document.getElementById('pn').textContent = d + ' / ' + t;
+}
+
+/* ── ROUND END CHECK ── */
+function roundCheck() {
+  const bs = S.blanks;
+  if (!bs.every(b => b.ok || b.tried)) return;  // some not yet attempted
+
+  const wrong = bs.filter(b => !b.ok);
+  if (wrong.length === 0) {
+    setTimeout(showDone, 500);
+    return;
+  }
+
+  // Some still wrong — toast and restart with only those words
+  const n = wrong.length;
+  showToast(`${n} word${n > 1 ? 's' : ''} left — keep going!`);
+  const wset = new Set(wrong.map(b => b.word.toLowerCase()));
+  setTimeout(() => startRound(wset), 1900);
+}
+
+/* ── START / RESTART ROUND ── */
+function startRound(onlyWords) {
+  S.round++;
+  S.hints = false;
+  document.getElementById('hb').classList.remove('on');
+  document.getElementById('qb').classList.remove('show-hints');
+
+  let idxSet;
+  if (onlyWords) {
+    // Only blank the specific wrong words (all occurrences)
+    idxSet = new Set(
+      S.toks
+        .map((t, i) => ({ t, i }))
+        .filter(({ t }) => t.k === 'w' && onlyWords.has(t.v.toLowerCase()))
+        .map(({ i }) => i)
+    );
+  } else {
+    idxSet = pickIdxs(S.toks, S.ratio, S.excl);
+  }
+
+  S.blanks = build(S.toks, idxSet, S.wrong);
+  updProg();
+  if (S.blanks[0]) S.blanks[0].inp.focus();
+}
+
+/* ── DONE SCREEN ── */
+function showDone() {
+  // Dissolve any remaining white-outs simultaneously
+  document.querySelectorAll('.bw:not(.ok)').forEach(w => w.classList.add('ok'));
+
+  setTimeout(() => {
+    scr('sd');
+    document.getElementById('ds').textContent =
+      `${S.blanks.length} blank${S.blanks.length !== 1 ? 's' : ''} ` +
+      `· ${S.round} round${S.round !== 1 ? 's' : ''}`;
+    // Re-trigger emoji pop animation
+    const em = document.getElementById('em');
+    em.style.animation = 'none';
+    void em.offsetWidth;
+    em.style.animation = '';
+  }, 750);
+}
+
+/* ── TOAST ── */
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('up');
+  setTimeout(() => el.classList.remove('up'), 2900);
+}
+
+/* ── SWITCH SCREEN ── */
+function scr(id) {
+  ['si', 'sq', 'sd'].forEach(x => {
+    document.getElementById(x).classList.toggle('on', x === id);
+  });
+}
+
+/* ── EVENT BINDINGS ── */
+document.getElementById('rr').addEventListener('input', function () {
+  document.getElementById('rv').textContent = this.value + '%';
+});
+
+document.getElementById('go').addEventListener('click', () => {
+  const text = document.getElementById('ti').value.trim();
+  if (!text) { alert('Please paste some text first!'); return; }
+  S.text   = text;
+  S.toks   = lex(text);
+  S.ratio  = +document.getElementById('rr').value / 100;
+  S.excl   = document.getElementById('sw').checked;
+  S.wrong  = new Set();
+  S.round  = 0;
+  startRound(null);
+  scr('sq');
+});
+
+document.getElementById('hb').addEventListener('click', function () {
+  S.hints = !S.hints;
+  this.classList.toggle('on', S.hints);
+  document.getElementById('qb').classList.toggle('show-hints', S.hints);
+});
+
+document.getElementById('tb').addEventListener('click', () => {
+  S.dark = !S.dark;
+  document.documentElement.setAttribute('data-theme', S.dark ? 'dark' : 'light');
+  document.getElementById('tb').textContent = S.dark ? '☀️' : '🌙';
+});
+
+document.getElementById('rb').addEventListener('click', () => {
+  S.wrong = new Set();
+  S.round = 0;
+  startRound(null);
+  scr('sq');
+});
+
+document.getElementById('nb').addEventListener('click', () => scr('si'));
+</script>
+</body>
+</html>
