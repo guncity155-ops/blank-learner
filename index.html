@@ -148,6 +148,15 @@ input[type=range] { flex: 1; accent-color: var(--blue); cursor: pointer; }
 }
 .bbtn:hover { background: var(--border); }
 .bbtn.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+.brand-btn {
+  background: none; border: none; cursor: pointer;
+  font-family: Georgia, serif;
+  font-size: .875rem; font-weight: 700;
+  color: var(--text); letter-spacing: -.02em;
+  padding: 0; white-space: nowrap;
+  opacity: .75; transition: opacity .15s;
+}
+.brand-btn:hover { opacity: 1; }
 .qbody {
   padding: 2.5rem 2rem 5rem;
   max-width: 800px; margin: 0 auto;
@@ -308,6 +317,7 @@ input[type=range] { flex: 1; accent-color: var(--blue); cursor: pointer; }
 <!-- ── QUIZ SCREEN ── -->
 <div id="sq" class="scr">
   <div class="qbar">
+    <button class="brand-btn" id="brand-btn">Blank Learner</button>
     <div class="pt"><div class="pf" id="pf"></div></div>
     <span class="pn" id="pn">0 / 0</span>
     <button class="bbtn" id="hb">Hint</button>
@@ -602,6 +612,8 @@ document.getElementById('tb').addEventListener('click', () => {
   document.documentElement.setAttribute('data-theme', S.dark ? 'dark' : 'light');
   document.getElementById('tb').textContent = S.dark ? '☀️' : '🌙';
 });
+
+document.getElementById('brand-btn').addEventListener('click', () => scr('si'));
 
 document.getElementById('rb').addEventListener('click', () => {
   S.wrong = new Set();
