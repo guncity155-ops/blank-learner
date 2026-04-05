@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Use — Blank Learner</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a1a1a'/><rect x='5' y='11' width='22' height='10' rx='2' fill='white'/></svg>">
+<style>
+:root {
+  --bg: #f0ede6; --surf: #ffffff; --text: #1a1a1a; --muted: #909090;
+  --border: #d4d0c8; --blue: #2563eb; --blue2: #1d4ed8; --green: #16a34a;
+  --tag: #eef2ff; --tag-text: #3b5bdb;
+}
+[data-theme=dark] {
+  --bg: #111110; --surf: #1e1e1c; --text: #e8e5de; --muted: #888884;
+  --border: #38383a; --blue: #5090f0; --blue2: #3b7de0; --green: #40c060;
+  --tag: #1e2a4a; --tag-text: #7aaaff;
+}
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg); color: var(--text);
+  min-height: 100vh; line-height: 1.65;
+  transition: background .3s, color .3s;
+}
+/* Header */
+.hdr {
+  background: var(--surf);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 50;
+}
+.hdr-left { display: flex; align-items: center; gap: 1.25rem; }
+.brand {
+  font-family: Georgia, serif;
+  font-size: .95rem; font-weight: 700;
+  color: var(--text); text-decoration: none;
+  letter-spacing: -.02em; opacity: .75;
+  transition: opacity .15s;
+}
+.brand:hover { opacity: 1; }
+.hdr-title {
+  font-size: .875rem; color: var(--muted);
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--border);
+}
+.hdr-right { display: flex; align-items: center; gap: .5rem; }
+.hbtn {
+  padding: .3rem .7rem;
+  border: 1.5px solid var(--border); border-radius: 7px;
+  background: transparent; color: var(--text);
+  font-size: .75rem; cursor: pointer;
+  transition: all .15s; white-space: nowrap;
+}
+.hbtn:hover { background: var(--border); }
+.hbtn.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+/* Main */
+main {
+  max-width: 680px; margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+h1 { font-family: Georgia, serif; font-size: 2rem; font-weight: 700; margin-bottom: .4rem; letter-spacing: -.03em; }
+.page-sub { color: var(--muted); font-size: .9rem; margin-bottom: 3rem; }
+
+/* Steps */
+.steps { display: flex; flex-direction: column; gap: 1.5rem; }
+.step {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: 0 1rem;
+  align-items: start;
+}
+.step-num {
+  width: 2.25rem; height: 2.25rem;
+  background: var(--blue); color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8rem; font-weight: 700;
+  flex-shrink: 0; margin-top: .1rem;
+}
+.step-body h3 { font-size: 1rem; font-weight: 700; margin-bottom: .25rem; }
+.step-body p { font-size: .9rem; color: var(--muted); }
+.step-body code {
+  background: var(--tag); color: var(--tag-text);
+  padding: .1em .4em; border-radius: 4px;
+  font-size: .85em; font-family: monospace;
+}
+
+/* Tips */
+.tips-title {
+  font-size: 1.1rem; font-weight: 700;
+  margin: 3rem 0 1rem;
+}
+.tips { display: flex; flex-direction: column; gap: .75rem; }
+.tip {
+  background: var(--surf);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: .9rem 1.1rem;
+  font-size: .875rem;
+  display: flex; gap: .75rem; align-items: flex-start;
+}
+.tip-icon { font-size: 1.1rem; flex-shrink: 0; line-height: 1.4; }
+.tip-text { color: var(--muted); line-height: 1.55; }
+.tip-text strong { color: var(--text); }
+
+/* Keys */
+.keys { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .3rem; }
+kbd {
+  background: var(--surf);
+  border: 1.5px solid var(--border);
+  border-bottom-width: 3px;
+  border-radius: 5px;
+  padding: .15em .5em;
+  font-size: .8em;
+  font-family: monospace;
+  color: var(--text);
+}
+
+/* lang hidden */
+.ko { display: none; }
+[data-lang=ko] .en { display: none; }
+[data-lang=ko] .ko { display: block; }
+[data-lang=ko] .hbtn.lang-btn { background: var(--blue); color: #fff; border-color: var(--blue); }
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-left">
+    <a class="brand" href="/">Blank Learner</a>
+    <span class="hdr-title en">How to Use</span>
+    <span class="hdr-title ko">사용법</span>
+  </div>
+  <div class="hdr-right">
+    <button class="hbtn lang-btn" id="lang-btn">한국어</button>
+    <button class="hbtn" id="theme-btn">🌙</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ── ENGLISH ── -->
+<div class="en">
+  <h1>How to Use</h1>
+  <p class="page-sub">A step-by-step guide to getting the most out of Blank Learner.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Paste your text</h3>
+        <p>Copy any English passage — an article, a book excerpt, study notes — and paste it into the text box. Longer passages give you more variety.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>Set the blank ratio</h3>
+        <p>The slider controls what percentage of words get blanked out. <strong>20%</strong> is a good starting point. Increase it for a harder challenge.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Exclude common words</h3>
+        <p>When enabled, function words like <code>a</code>, <code>the</code>, <code>in</code>, <code>is</code> are never blanked. This keeps the focus on content words.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3>Add custom exclusions <em style="font-size:.8em;color:var(--muted);font-style:normal;">(optional)</em></h3>
+        <p>Type words you want to skip — separated by commas — in the "Also exclude" field. Useful for proper nouns or words you already know well.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h3>Start the quiz</h3>
+        <p>Click <strong>Start Quiz →</strong>. The text appears with blanked words covered by white boxes.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h3>Fill in the blanks</h3>
+        <p>Type your answer into a blank and press <code>Tab</code>, <code>Enter</code>, or <code>Space</code> to submit. Correct answers reveal in green. Wrong answers clear — try again.</p>
+        <div class="keys">
+          <kbd>Tab</kbd><kbd>Enter</kbd><kbd>Space</kbd>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-body">
+        <h3>Rounds</h3>
+        <p>Once all blanks have been attempted once, only the words you got wrong carry over to the next round. Keep going until everything is correct.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="tips-title">Tips</p>
+  <div class="tips">
+    <div class="tip">
+      <span class="tip-icon">💡</span>
+      <span class="tip-text"><strong>Hint button</strong> — reveals the first letter of each blank word. Use it when you're stuck, not as a crutch.</span>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">🟠</span>
+      <span class="tip-text"><strong>Amber underline</strong> — words you got wrong in a previous round are underlined in amber as a heads-up.</span>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">🌙</span>
+      <span class="tip-text"><strong>Dark mode</strong> — toggle in the top-right corner of the quiz bar. Your preference is remembered.</span>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">✏️</span>
+      <span class="tip-text"><strong>Case-insensitive</strong> — answers are accepted regardless of capitalisation. <code>London</code> and <code>london</code> both work.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── KOREAN ── -->
+<div class="ko">
+  <h1>사용법</h1>
+  <p class="page-sub">Blank Learner를 제대로 활용하기 위한 단계별 안내입니다.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>텍스트 붙여넣기</h3>
+        <p>영어 지문 — 기사, 책 발췌, 학습 노트 등 — 을 복사해서 텍스트 박스에 붙여넣으세요. 길수록 다양한 단어를 연습할 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>빈칸 비율 설정</h3>
+        <p>슬라이더로 빈칸 비율(10~50%)을 조절합니다. <strong>20%</strong>로 시작하는 걸 추천하며, 높일수록 난이도가 올라갑니다.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>일반 단어 제외</h3>
+        <p>켜면 <code>a</code>, <code>the</code>, <code>in</code>, <code>is</code> 같은 기능어가 빈칸에서 제외됩니다. 내용어 중심으로 학습할 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3>커스텀 제외 단어 <em style="font-size:.8em;color:var(--muted);font-style:normal;">(선택)</em></h3>
+        <p>"Also exclude" 칸에 제외하고 싶은 단어를 쉼표로 구분해 입력하세요. 고유명사나 이미 잘 아는 단어를 건너뛸 때 유용합니다.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h3>퀴즈 시작</h3>
+        <p><strong>Start Quiz →</strong> 버튼을 클릭하면 빈칸이 흰 박스로 가려진 텍스트가 표시됩니다.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h3>빈칸 채우기</h3>
+        <p>빈칸에 답을 입력하고 <code>Tab</code>, <code>Enter</code>, 또는 <code>Space</code>로 제출하세요. 정답은 초록색으로 표시되고, 오답은 입력이 초기화됩니다.</p>
+        <div class="keys">
+          <kbd>Tab</kbd><kbd>Enter</kbd><kbd>Space</kbd>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-body">
+        <h3>라운드 진행</h3>
+        <p>모든 빈칸을 한 번 시도하면, 틀린 단어만 다음 라운드로 이어집니다. 전부 맞출 때까지 반복됩니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="tips-title">팁</p>
+  <div class="tips">
+    <div class="tip">
+      <span class="tip-icon">💡</span>
+      <span class="tip-text"><strong>힌트 버튼</strong> — 각 빈칸의 첫 글자를 보여줍니다. 막혔을 때만 사용하세요.</span>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">🟠</span>
+      <span class="tip-text"><strong>주황색 밑줄</strong> — 이전 라운드에서 틀렸던 단어에 표시됩니다. 특히 주의해서 보세요.</span>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">🌙</span>
+      <span class="tip-text"><strong>다크모드</strong> — 퀴즈 화면 우측 상단에서 토글할 수 있습니다. 설정은 기억됩니다.</span>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">✏️</span>
+      <span class="tip-text"><strong>대소문자 무관</strong> — 대소문자 구분 없이 정답으로 인정됩니다. <code>London</code>과 <code>london</code> 모두 OK.</span>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// Theme
+const savedTheme = localStorage.getItem('bl-theme') || 'light';
+document.documentElement.setAttribute('data-theme', savedTheme);
+document.getElementById('theme-btn').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+document.getElementById('theme-btn').addEventListener('click', function() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  this.textContent = next === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('bl-theme', next);
+});
+
+// Language toggle
+const params = new URLSearchParams(location.search);
+let lang = params.get('lang') === 'ko' ? 'ko' : 'en';
+
+function applyLang() {
+  document.documentElement.setAttribute('data-lang', lang);
+  const btn = document.getElementById('lang-btn');
+  btn.textContent = lang === 'ko' ? 'English' : '한국어';
+  btn.classList.toggle('on', lang === 'ko');
+}
+applyLang();
+
+document.getElementById('lang-btn').addEventListener('click', function() {
+  lang = lang === 'ko' ? 'en' : 'ko';
+  applyLang();
+  const url = new URL(location);
+  lang === 'ko' ? url.searchParams.set('lang','ko') : url.searchParams.delete('lang');
+  history.replaceState({}, '', url);
+});
+</script>
+</body>
+</html>

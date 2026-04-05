@@ -107,6 +107,18 @@ input[type=range] { flex: 1; accent-color: var(--blue); cursor: pointer; }
 }
 .tog input:checked ~ .tog-tr { background: var(--blue); }
 .tog input:checked ~ .tog-tr::after { transform: translateX(20px); }
+.cw-inp {
+  flex: 2;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: .45rem .75rem;
+  font-size: .875rem;
+  font-family: system-ui, sans-serif;
+  background: var(--bg); color: var(--text);
+  outline: none; transition: border-color .15s;
+}
+.cw-inp:focus { border-color: var(--blue); }
+.cw-inp::placeholder { color: var(--muted); }
 .sbtn {
   margin-top: 1.4rem; width: 100%;
   padding: .875rem;
@@ -119,6 +131,16 @@ input[type=range] { flex: 1; accent-color: var(--blue); cursor: pointer; }
 }
 .sbtn:hover { background: var(--blue2); }
 .sbtn:active { transform: scale(.98); }
+.card-links {
+  margin-top: .9rem;
+  display: flex; gap: .5rem;
+  justify-content: center; align-items: center;
+  font-family: system-ui, sans-serif;
+  font-size: .8rem;
+}
+.card-links a { color: var(--muted); text-decoration: none; transition: color .15s; }
+.card-links a:hover { color: var(--text); }
+.card-links .sep { color: var(--border); }
 
 /* ── QUIZ SCREEN ── */
 #sq { flex: 1; }
@@ -309,8 +331,19 @@ input[type=range] { flex: 1; accent-color: var(--blue); cursor: pointer; }
           <span class="tog-tr"></span>
         </label>
       </div>
+      <div class="row">
+        <span class="rlbl">Also exclude</span>
+        <input type="text" id="cw" class="cw-inp" placeholder="word1, word2, …" autocomplete="off" spellcheck="false">
+      </div>
     </div>
     <button class="sbtn" id="go">Start Quiz →</button>
+    <div class="card-links">
+      <a href="how-to.html">How to use</a>
+      <span class="sep">·</span>
+      <a href="how-to.html?lang=ko">사용법</a>
+      <span class="sep">·</span>
+      <a href="faq.html">FAQ</a>
+    </div>
   </div>
 </div>
 
@@ -361,7 +394,8 @@ const SW = new Set((
 /* ── APP STATE ── */
 const S = {
   text: '', toks: [], blanks: [],
-  wrong: new Set(),   // accumulated across all rounds this session
+  wrong: new Set(),
+  customWords: new Set(),
   dark: false, hints: false,
   ratio: 0.2, excl: true, round: 0
 };
@@ -378,11 +412,16 @@ function lex(text) {
 }
 
 /* ── PICK BLANK INDICES ── */
-function pickIdxs(toks, ratio, excl) {
+function pickIdxs(toks, ratio, excl, custom) {
   const elig = toks
     .map((t, i) => [t, i])
-    .filter(([t]) => t.k === 'w' && t.v.length > 2 &&
-                     !(excl && SW.has(t.v.toLowerCase())))
+    .filter(([t]) => {
+      if (t.k !== 'w' || t.v.length <= 2) return false;
+      const lc = t.v.toLowerCase();
+      if (excl && SW.has(lc)) return false;
+      if (custom && custom.has(lc)) return false;
+      return true;
+    })
     .map(([, i]) => i);
   const n = Math.max(1, Math.round(elig.length * ratio));
   return new Set([...elig].sort(() => Math.random() - .5).slice(0, n));
@@ -542,7 +581,7 @@ function startRound(onlyWords) {
         .map(({ i }) => i)
     );
   } else {
-    idxSet = pickIdxs(S.toks, S.ratio, S.excl);
+    idxSet = pickIdxs(S.toks, S.ratio, S.excl, S.customWords);
   }
 
   S.blanks = build(S.toks, idxSet, S.wrong);
@@ -595,6 +634,10 @@ document.getElementById('go').addEventListener('click', () => {
   S.toks   = lex(text);
   S.ratio  = +document.getElementById('rr').value / 100;
   S.excl   = document.getElementById('sw').checked;
+  S.customWords = new Set(
+    document.getElementById('cw').value
+      .split(',').map(w => w.trim().toLowerCase()).filter(Boolean)
+  );
   S.wrong  = new Set();
   S.round  = 0;
   startRound(null);
@@ -609,9 +652,21 @@ document.getElementById('hb').addEventListener('click', function () {
 
 document.getElementById('tb').addEventListener('click', () => {
   S.dark = !S.dark;
-  document.documentElement.setAttribute('data-theme', S.dark ? 'dark' : 'light');
+  const t = S.dark ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
   document.getElementById('tb').textContent = S.dark ? '☀️' : '🌙';
+  localStorage.setItem('bl-theme', t);
 });
+
+// Restore saved theme
+(function() {
+  const t = localStorage.getItem('bl-theme');
+  if (t === 'dark') {
+    S.dark = true;
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('tb').textContent = '☀️';
+  }
+})();
 
 document.getElementById('brand-btn').addEventListener('click', () => scr('si'));
 

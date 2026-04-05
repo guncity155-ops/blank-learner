@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — Blank Learner</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a1a1a'/><rect x='5' y='11' width='22' height='10' rx='2' fill='white'/></svg>">
+<style>
+:root {
+  --bg: #f0ede6; --surf: #ffffff; --text: #1a1a1a; --muted: #909090;
+  --border: #d4d0c8; --blue: #2563eb; --blue2: #1d4ed8;
+  --tag: #eef2ff; --tag-text: #3b5bdb;
+}
+[data-theme=dark] {
+  --bg: #111110; --surf: #1e1e1c; --text: #e8e5de; --muted: #888884;
+  --border: #38383a; --blue: #5090f0; --blue2: #3b7de0;
+  --tag: #1e2a4a; --tag-text: #7aaaff;
+}
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg); color: var(--text);
+  min-height: 100vh; line-height: 1.65;
+  transition: background .3s, color .3s;
+}
+.hdr {
+  background: var(--surf); border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem; height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 50;
+}
+.hdr-left { display: flex; align-items: center; gap: 1.25rem; }
+.brand {
+  font-family: Georgia, serif; font-size: .95rem; font-weight: 700;
+  color: var(--text); text-decoration: none;
+  letter-spacing: -.02em; opacity: .75; transition: opacity .15s;
+}
+.brand:hover { opacity: 1; }
+.hdr-title { font-size: .875rem; color: var(--muted); padding-left: 1.25rem; border-left: 1px solid var(--border); }
+.hdr-right { display: flex; align-items: center; gap: .5rem; }
+.hbtn {
+  padding: .3rem .7rem; border: 1.5px solid var(--border); border-radius: 7px;
+  background: transparent; color: var(--text); font-size: .75rem; cursor: pointer;
+  transition: all .15s; white-space: nowrap;
+}
+.hbtn:hover { background: var(--border); }
+.hbtn.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+main { max-width: 680px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+h1 { font-family: Georgia, serif; font-size: 2rem; font-weight: 700; margin-bottom: .4rem; letter-spacing: -.03em; }
+.page-sub { color: var(--muted); font-size: .9rem; margin-bottom: 2.5rem; }
+
+/* Accordion */
+.faq-list { display: flex; flex-direction: column; gap: .6rem; }
+.faq-item {
+  background: var(--surf);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.faq-q {
+  width: 100%; text-align: left;
+  padding: 1rem 1.25rem;
+  background: transparent; border: none; cursor: pointer;
+  font-size: .9rem; font-weight: 600; color: var(--text);
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  transition: background .15s;
+}
+.faq-q:hover { background: var(--bg); }
+.faq-chevron { color: var(--muted); font-size: 1.1rem; flex-shrink: 0; transition: transform .2s; }
+.faq-item.open .faq-chevron { transform: rotate(45deg); }
+.faq-a {
+  display: none;
+  padding: 0 1.25rem 1rem;
+  font-size: .875rem; color: var(--muted); line-height: 1.65;
+  border-top: 1px solid var(--border);
+}
+.faq-a p { padding-top: .85rem; }
+.faq-item.open .faq-a { display: block; }
+code {
+  background: var(--tag); color: var(--tag-text);
+  padding: .1em .4em; border-radius: 4px;
+  font-size: .85em; font-family: monospace;
+}
+kbd {
+  background: var(--surf); border: 1.5px solid var(--border);
+  border-bottom-width: 3px; border-radius: 5px;
+  padding: .15em .5em; font-size: .8em; font-family: monospace; color: var(--text);
+}
+
+.ko { display: none; }
+[data-lang=ko] .en { display: none; }
+[data-lang=ko] .ko { display: block; }
+[data-lang=ko] .hbtn.lang-btn { background: var(--blue); color: #fff; border-color: var(--blue); }
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-left">
+    <a class="brand" href="/">Blank Learner</a>
+    <span class="hdr-title en">FAQ</span>
+    <span class="hdr-title ko">자주 묻는 질문</span>
+  </div>
+  <div class="hdr-right">
+    <button class="hbtn lang-btn" id="lang-btn">한국어</button>
+    <button class="hbtn" id="theme-btn">🌙</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ── ENGLISH ── -->
+<div class="en">
+  <h1>FAQ</h1>
+  <p class="page-sub">Frequently asked questions about Blank Learner.</p>
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <button class="faq-q">Is the answer case-sensitive? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p>No. Answers are matched case-insensitively, so <code>London</code>, <code>london</code>, and <code>LONDON</code> are all accepted.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">How do I move between blanks? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p>Press <kbd>Tab</kbd>, <kbd>Enter</kbd>, or <kbd>Space</kbd> (when the field is non-empty) to submit the current answer and move to the next unanswered blank. Focus wraps around to the beginning.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">What does the Hint button do? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p>It reveals the first letter of every blank word in the top-left corner of each blank. Toggle it off to hide them again.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">What happens after a wrong answer? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p>The blank shakes and clears so you can try again. Once every blank has been attempted at least once, a new round starts with only the words you got wrong. Keep going until all are correct.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">What does the amber underline mean? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p>Words you answered incorrectly in an earlier round get an amber underline as a reminder to pay extra attention when they appear again.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Why are some words never blanked? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p>Words shorter than 3 characters are always skipped. Additionally, if "Exclude common words" is on, function words like <code>the</code>, <code>in</code>, <code>is</code> are skipped so the focus stays on content vocabulary.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">What are custom exclude words? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p>Words you add to the "Also exclude" field on the home screen. Enter them comma-separated (e.g. <code>London, Harry, chapter</code>). They will never be blanked in that session — useful for proper nouns or words you already know well.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Does my theme preference persist? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p>Yes. Light/dark mode is saved in your browser's local storage and restored the next time you visit.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">What text works best? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p>Continuous prose with a variety of content words — news articles, essays, book passages, or study notes. Very short texts may not have enough eligible words to fill the requested ratio.</p></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── KOREAN ── -->
+<div class="ko">
+  <h1>자주 묻는 질문</h1>
+  <p class="page-sub">Blank Learner 사용 중 자주 나오는 질문들을 모았습니다.</p>
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <button class="faq-q">대소문자 구분이 있나요? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p>아니요. 대소문자에 관계없이 정답으로 인정됩니다. <code>London</code>, <code>london</code>, <code>LONDON</code> 모두 OK입니다.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">빈칸 간 이동은 어떻게 하나요? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p><kbd>Tab</kbd>, <kbd>Enter</kbd>, 또는 <kbd>Space</kbd>(입력값이 있을 때)를 누르면 현재 답을 제출하고 다음 미완성 빈칸으로 이동합니다. 마지막 빈칸에서는 처음으로 돌아옵니다.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">힌트 버튼은 무엇인가요? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p>각 빈칸의 첫 글자를 좌측 상단에 표시해줍니다. 다시 클릭하면 숨길 수 있습니다.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">오답이면 어떻게 되나요? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p>빈칸이 흔들리고 입력이 초기화됩니다. 모든 빈칸을 한 번씩 시도하면, 틀린 단어만 남겨 다음 라운드가 자동으로 시작됩니다. 전부 맞출 때까지 반복됩니다.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">주황색 밑줄은 무슨 의미인가요? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p>이전 라운드에서 틀렸던 단어에 주황색 밑줄이 표시됩니다. 다시 나왔을 때 특별히 주의하라는 표시입니다.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">왜 일부 단어는 빈칸이 안 되나요? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p>3글자 미만 단어는 항상 제외됩니다. 또한 "Exclude common words" 토글이 켜진 경우 <code>the</code>, <code>in</code>, <code>is</code> 등 기능어도 제외되어 내용어 위주로 학습할 수 있습니다.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">커스텀 제외 단어는 어떻게 사용하나요? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p>홈 화면의 "Also exclude" 칸에 쉼표로 구분해 입력합니다 (예: <code>London, Harry, chapter</code>). 입력한 단어는 해당 세션에서 절대 빈칸이 되지 않습니다. 고유명사나 이미 잘 아는 단어를 건너뛸 때 유용합니다.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">다크모드 설정이 유지되나요? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p>네. 라이트/다크 모드 선택은 브라우저의 로컬 스토리지에 저장되어 다음 방문 시에도 유지됩니다.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">어떤 텍스트가 가장 효과적인가요? <span class="faq-chevron">+</span></button>
+      <div class="faq-a"><p>다양한 내용어가 포함된 연속적인 산문 — 뉴스 기사, 에세이, 소설 발췌, 학습 노트 등이 좋습니다. 너무 짧은 텍스트는 빈칸 비율을 채울 단어가 부족할 수 있습니다.</p></div>
+    </div>
+
+  </div>
+</div>
+
+</main>
+
+<script>
+// Theme
+const savedTheme = localStorage.getItem('bl-theme') || 'light';
+document.documentElement.setAttribute('data-theme', savedTheme);
+document.getElementById('theme-btn').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+document.getElementById('theme-btn').addEventListener('click', function() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  this.textContent = next === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('bl-theme', next);
+});
+
+// Language
+const params = new URLSearchParams(location.search);
+let lang = params.get('lang') === 'ko' ? 'ko' : 'en';
+
+function applyLang() {
+  document.documentElement.setAttribute('data-lang', lang);
+  const btn = document.getElementById('lang-btn');
+  btn.textContent = lang === 'ko' ? 'English' : '한국어';
+  btn.classList.toggle('on', lang === 'ko');
+}
+applyLang();
+
+document.getElementById('lang-btn').addEventListener('click', function() {
+  lang = lang === 'ko' ? 'en' : 'ko';
+  applyLang();
+  const url = new URL(location);
+  lang === 'ko' ? url.searchParams.set('lang','ko') : url.searchParams.delete('lang');
+  history.replaceState({}, '', url);
+});
+
+// Accordion
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const item = this.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
