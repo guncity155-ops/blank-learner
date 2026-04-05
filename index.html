@@ -16,8 +16,8 @@
   --blue2: #1d4ed8;
   --green: #16a34a;
   --amber: #d97706;
-  --wo: rgba(252,250,242,0.88);
-  --wo-sh: rgba(160,155,130,0.35);
+  --wo: #ffffff;
+  --wo-sh: rgba(0,0,0,0);
   --inp-txt: #333333;
   --hint-c: #aaaaaa;
 }
@@ -31,8 +31,8 @@
   --blue2: #3b7de0;
   --green: #40c060;
   --amber: #f0a020;
-  --wo: rgba(245,240,225,0.82);
-  --wo-sh: rgba(240,234,216,0.15);
+  --wo: #2a2a28;
+  --wo-sh: rgba(0,0,0,0);
   --inp-txt: #2a2a2a;
   --hint-c: #909090;
 }
@@ -160,24 +160,16 @@ input[type=range] { flex: 1; accent-color: var(--blue); cursor: pointer; }
   vertical-align: baseline;
   margin: 0 1px;
 }
-/* white-out blob */
+/* white-out box */
 .wo {
   position: absolute;
-  top: -1px; bottom: -2px;
+  top: -1px; bottom: -1px;
   left: -2px; right: -2px;
   background: var(--wo);
-  border-radius: var(--br);
-  transform: rotate(var(--rot)) scaleX(var(--sx)) scaleY(var(--sy));
-  /* 우유 자국: 반투명 + 가장자리만 살짝 진하게 */
-  box-shadow:
-    0 0 0 1px rgba(220,214,195,0.4),
-    inset 0 0 4px rgba(255,255,255,.5);
-  filter: blur(.5px);
+  border-radius: 2px;
   z-index: 2;
   pointer-events: none;
-  transition: opacity .6s cubic-bezier(.4,0,.2,1),
-              filter .6s ease,
-              transform .6s ease;
+  transition: opacity .5s ease;
 }
 /* input sits above white-out so user sees their typing */
 .bi {
@@ -209,11 +201,9 @@ input[type=range] { flex: 1; accent-color: var(--blue); cursor: pointer; }
 /* previously-wrong: amber underline */
 .bw.pw .bi { border-bottom: 1.5px solid var(--amber); }
 
-/* correct: dissolve white-out, reveal in green */
+/* correct: fade out white-out, reveal in green */
 .bw.ok .wo {
   opacity: 0;
-  filter: blur(6px);
-  transform: rotate(var(--rot)) scaleX(1.1) scaleY(1.15);
 }
 .bw.ok .bi { color: var(--green) !important; font-weight: 600; }
 .bw.ok .hl { display: none !important; }
@@ -387,23 +377,9 @@ function pickIdxs(toks, ratio, excl) {
   return new Set([...elig].sort(() => Math.random() - .5).slice(0, n));
 }
 
-/* ── ORGANIC WHITE-OUT CSS ── */
+/* ── WHITE-OUT STYLE (plain) ── */
 function woStyle() {
-  const rot = (Math.random() * 4 - 2).toFixed(2);
-  const sx  = (1 + Math.random() * 0.06).toFixed(3);
-  const sy  = (1 + Math.random() * 0.1).toFixed(3);
-
-  // 액체가 번진 모양: 한쪽은 둥글고 다른쪽은 살짝 뾰족하게
-  // border-radius: tl tr br bl / tl tr br bl
-  const hi  = () => (55 + Math.random() * 30 | 0) + '%'; // 높은 값 (둥근 쪽)
-  const lo  = () => (20 + Math.random() * 25 | 0) + '%'; // 낮은 값 (각진 쪽)
-  const mid = () => (35 + Math.random() * 25 | 0) + '%';
-
-  // 비대칭 — 한 코너를 뾰족하게 남겨 액체 방울처럼
-  const tl = hi(), tr = mid(), br2 = lo(), bl = mid();
-  const tlv = mid(), trv = hi(), brv = mid(), blv = lo();
-  const br = `${tl} ${tr} ${br2} ${bl} / ${tlv} ${trv} ${brv} ${blv}`;
-  return `--rot:${rot}deg;--sx:${sx};--sy:${sy};--br:${br}`;
+  return '';
 }
 
 /* ── BUILD QUIZ DOM ── */
