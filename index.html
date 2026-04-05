@@ -163,13 +163,18 @@ input[type=range] { flex: 1; accent-color: var(--blue); cursor: pointer; }
 /* white-out blob */
 .wo {
   position: absolute;
-  top: -5px; bottom: -7px;
-  left: -7px; right: -7px;
+  top: -2px; bottom: -3px;
+  left: -3px; right: -3px;
   background: var(--wo);
   border-radius: var(--br);
   transform: rotate(var(--rot)) scaleX(var(--sx)) scaleY(var(--sy));
-  box-shadow: 0 1px 6px var(--wo-sh), inset 0 0 10px rgba(255,255,255,.25);
-  filter: blur(.65px);
+  /* 액체 느낌: 가장자리 얇은 그림자 + 내부 광택 */
+  box-shadow:
+    0 1px 3px var(--wo-sh),
+    0 2px 6px var(--wo-sh),
+    inset 0 1px 2px rgba(255,255,255,.9),
+    inset 0 -1px 2px rgba(200,195,180,.3);
+  filter: blur(.35px);
   z-index: 2;
   pointer-events: none;
   transition: opacity .6s cubic-bezier(.4,0,.2,1),
@@ -386,11 +391,20 @@ function pickIdxs(toks, ratio, excl) {
 
 /* ── ORGANIC WHITE-OUT CSS ── */
 function woStyle() {
-  const rot = (Math.random() * 5 - 2.5).toFixed(2);
-  const sx  = (1 + Math.random() * 0.09).toFixed(3);
-  const sy  = (1 + Math.random() * 0.22).toFixed(3);
-  const r   = () => (15 + Math.random() * 50 | 0) + '%';
-  const br  = `${r()} ${r()} ${r()} ${r()} / ${r()} ${r()} ${r()} ${r()}`;
+  const rot = (Math.random() * 4 - 2).toFixed(2);
+  const sx  = (1 + Math.random() * 0.06).toFixed(3);
+  const sy  = (1 + Math.random() * 0.1).toFixed(3);
+
+  // 액체가 번진 모양: 한쪽은 둥글고 다른쪽은 살짝 뾰족하게
+  // border-radius: tl tr br bl / tl tr br bl
+  const hi  = () => (55 + Math.random() * 30 | 0) + '%'; // 높은 값 (둥근 쪽)
+  const lo  = () => (20 + Math.random() * 25 | 0) + '%'; // 낮은 값 (각진 쪽)
+  const mid = () => (35 + Math.random() * 25 | 0) + '%';
+
+  // 비대칭 — 한 코너를 뾰족하게 남겨 액체 방울처럼
+  const tl = hi(), tr = mid(), br2 = lo(), bl = mid();
+  const tlv = mid(), trv = hi(), brv = mid(), blv = lo();
+  const br = `${tl} ${tr} ${br2} ${bl} / ${tlv} ${trv} ${brv} ${blv}`;
   return `--rot:${rot}deg;--sx:${sx};--sy:${sy};--br:${br}`;
 }
 
